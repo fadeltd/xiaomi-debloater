@@ -4,9 +4,7 @@
 
 Unlike general-purpose tools, it only covers Xiaomi. The package list is built for MIUI and HyperOS, rates each package's risk, and gets updates for new Xiaomi OS releases without you reinstalling the app.
 
-<!-- Add a screenshot of the Packages tab with a phone connected, saved as docs/screenshot.png:
 ![Xiaomi Debloater showing HyperOS packages with risk levels](docs/screenshot.png)
--->
 
 ## Features
 

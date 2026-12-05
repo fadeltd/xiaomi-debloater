@@ -12,8 +12,9 @@
 <meta property="og:title" content="Xiaomi Debloater — Remove MIUI & HyperOS Bloatware Without Root">
 <meta property="og:description" content="Desktop app to remove bloatware, ads and telemetry from Xiaomi, Redmi and POCO phones. MIUI and HyperOS 1–3. No root, reversible.">
 <meta property="og:url" content="https://fadeltd.github.io/xiaomi-debloater/">
-<meta property="og:image" content="https://fadeltd.github.io/xiaomi-debloater/icon.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://fadeltd.github.io/xiaomi-debloater/screenshot.png">
+<meta property="og:image:alt" content="Xiaomi Debloater listing HyperOS packages with safe, caution and danger ratings">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -23,6 +24,7 @@
   "operatingSystem": "Windows, macOS, Linux",
   "description": "Remove MIUI and HyperOS bloatware, ads and telemetry from Xiaomi, Redmi and POCO phones over ADB, without root.",
   "url": "https://fadeltd.github.io/xiaomi-debloater/",
+  "screenshot": "https://fadeltd.github.io/xiaomi-debloater/screenshot.png",
   "downloadUrl": "https://github.com/fadeltd/xiaomi-debloater/releases",
   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -87,6 +89,12 @@ details { background: var(--surface); border: 1px solid var(--border); border-ra
 summary { font-weight: 600; cursor: pointer; }
 details p { color: var(--muted); margin: 10px 0 0; }
 a { color: var(--accent); }
+.shot { margin: 32px -16px 0; }
+.shot img { display: block; width: 100%; height: auto; }
+figure { margin: 0; }
+figcaption { color: var(--muted); font-size: 0.9rem; text-align: center; margin-top: 8px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; }
+.gallery img { display: block; width: 100%; height: auto; }
 footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); }
 </style>
 </head>
@@ -100,6 +108,9 @@ footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; border-to
       <a class="btn primary" href="https://github.com/fadeltd/xiaomi-debloater/releases">Download</a>
       <a class="btn" href="https://github.com/fadeltd/xiaomi-debloater">View on GitHub</a>
     </div>
+    <figure class="shot">
+      <img src="screenshot.png" width="1280" height="880" alt="Xiaomi Debloater on macOS with a Xiaomi 12T connected, showing preinstalled bloatware with safe and caution ratings">
+    </figure>
   </header>
 
   <section>
@@ -109,6 +120,14 @@ footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; border-to
       <div class="card"><h3>Updated for new releases</h3><p>The app downloads the latest package list, so new HyperOS bloat is recognised without reinstalling.</p></div>
       <div class="card"><h3>Reversible</h3><p>Apps are removed for your user only. Restore any of them from the Removed tab.</p></div>
       <div class="card"><h3>No root needed</h3><p>Everything runs over ADB with USB debugging. Your bootloader stays locked and OTA updates keep working.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>See it in action</h2>
+    <div class="gallery">
+      <figure><img src="screenshot-search.png" width="1280" height="880" loading="lazy" alt="Searching for com.miui packages, each with a description and a safe, caution or danger rating"><figcaption>Every package says what it does and how risky it is to remove.</figcaption></figure>
+      <figure><img src="screenshot-guide.png" width="1280" height="880" loading="lazy" alt="Built-in guide to debloating MIUI and HyperOS safely"><figcaption>The built-in guide covers what to remove first, plus privacy settings that need no ADB.</figcaption></figure>
     </div>
   </section>
 
