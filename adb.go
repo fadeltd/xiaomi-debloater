@@ -23,6 +23,7 @@ func findADB() (string, error) {
 		candidates = append(candidates,
 			"/opt/homebrew/bin/adb", // Homebrew (Apple Silicon)
 			"/usr/local/bin/adb",    // Homebrew (Intel)
+			"/opt/local/bin/adb",    // MacPorts
 			filepath.Join(home, "Library/Android/sdk/platform-tools/adb"),
 			"/usr/local/share/android-commandlinetools/platform-tools/adb",
 		)
@@ -46,14 +47,49 @@ func findADB() (string, error) {
 		}
 	}
 
+	// Apps opened from Finder or a desktop launcher don't get the PATH set in
+	// the user's shell profile, so ask their login shell as a last resort
+	if runtime.GOOS != "windows" {
+		if path, err := adbFromLoginShell(); err == nil {
+			return path, nil
+		}
+	}
+
 	return "", fmt.Errorf("adb not found; %s", adbInstallHint())
+}
+
+// adbFromLoginShell asks the user's login shell where adb is
+func adbFromLoginShell() (string, error) {
+	shell := os.Getenv("SHELL")
+	if shell == "" {
+		shell = "/bin/sh"
+		if runtime.GOOS == "darwin" {
+			shell = "/bin/zsh"
+		}
+	}
+
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+
+	out, err := exec.CommandContext(ctx, shell, "-l", "-c", "command -v adb").Output()
+	if err != nil {
+		return "", err
+	}
+
+	// Profile scripts may print other text first; the path is the last line
+	lines := strings.Split(strings.TrimSpace(string(out)), "\n")
+	path := strings.TrimSpace(lines[len(lines)-1])
+	if !filepath.IsAbs(path) {
+		return "", fmt.Errorf("login shell did not return a path to adb: %q", path)
+	}
+	return exec.LookPath(path)
 }
 
 // adbInstallHint returns the usual way to install adb on the current OS
 func adbInstallHint() string {
 	switch runtime.GOOS {
 	case "darwin":
-		return "install via: brew install android-platform-tools"
+		return "install via: brew install android-platform-tools (or sudo port install android-platform-tools)"
 	case "windows":
 		return "install via: winget install Google.PlatformTools (or add platform-tools to PATH)"
 	default:

@@ -25,7 +25,7 @@ Any Xiaomi, Redmi or POCO phone with MIUI 12–14 or HyperOS 1, 2 or 3, includin
 
 ## How to debloat your Xiaomi phone
 
-1. **Install ADB.** macOS: `brew install android-platform-tools`. Windows: `winget install Google.PlatformTools`. Linux: `sudo apt install adb`.
+1. **Install ADB.** macOS: `brew install android-platform-tools` (or `sudo port install android-platform-tools` with MacPorts). Windows: `winget install Google.PlatformTools`. Linux: `sudo apt install adb`.
 2. **Enable Developer options:** Settings > About phone, tap *MIUI version* or *OS version* 7 times.
 3. **Enable USB debugging:** Settings > Additional settings > Developer options > *USB debugging*.
 4. **Connect the phone by USB** and tap *Allow* on the "Allow USB debugging?" prompt.
