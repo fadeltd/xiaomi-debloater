@@ -9,7 +9,9 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
-Nothing yet.
+### Fixed
+- On macOS, the app now finds adb installed with MacPorts, or anywhere else on your
+  shell's PATH, when you open the app from Finder or the Dock.
 
 ## [1.1.1] — 2026-11-07
 
