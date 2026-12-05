@@ -61,24 +61,29 @@ func adbInstallHint() string {
 	}
 }
 
-// run executes an adb command and returns stdout
-func (a *App) run(args ...string) (string, error) {
+// runOutput executes an adb command and returns its stdout and stderr, even when it fails
+func (a *App) runOutput(args ...string) (stdout, stderr string, err error) {
 	ctx, cancel := context.WithTimeout(a.ctx, 30*time.Second)
 	defer cancel()
 
 	cmd := exec.CommandContext(ctx, a.adbPath, args...)
 	hideConsole(cmd)
-	var stdout, stderr bytes.Buffer
-	cmd.Stdout = &stdout
-	cmd.Stderr = &stderr
+	var outBuf, errBuf bytes.Buffer
+	cmd.Stdout = &outBuf
+	cmd.Stderr = &errBuf
 
-	if err := cmd.Run(); err != nil {
-		stderrStr := strings.TrimSpace(stderr.String())
-		if stderrStr != "" {
-			return "", fmt.Errorf("adb %v failed: %w (stderr: %s)", args, err, stderrStr)
+	err = cmd.Run()
+	return strings.TrimSpace(outBuf.String()), strings.TrimSpace(errBuf.String()), err
+}
+
+// run executes an adb command and returns stdout
+func (a *App) run(args ...string) (string, error) {
+	stdout, stderr, err := a.runOutput(args...)
+	if err != nil {
+		if stderr != "" {
+			return "", fmt.Errorf("adb %v failed: %w (stderr: %s)", args, err, stderr)
 		}
 		return "", fmt.Errorf("adb %v failed: %w", args, err)
 	}
-
-	return strings.TrimSpace(stdout.String()), nil
+	return stdout, nil
 }
