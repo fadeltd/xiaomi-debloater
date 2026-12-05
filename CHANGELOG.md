@@ -9,6 +9,10 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+Nothing yet.
+
+## [1.1.4] — 2026-12-05
+
 ### Fixed
 - When an uninstall, disable, enable or restore fails, the log now says why,
   for example that HyperOS protects the package or that the app is a device
