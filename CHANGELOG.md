@@ -9,7 +9,14 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
-Nothing yet.
+### Fixed
+- When an uninstall, disable, enable or restore fails, the log now says why,
+  for example that HyperOS protects the package or that the app is a device
+  admin, instead of only "exit status 1".
+- An action the phone refused is no longer shown as a success when adb
+  reports no error.
+- Uninstalling an app that is already removed for your user now counts as
+  done and moves it to the Removed tab, instead of showing an error.
 
 ## [1.1.3] — 2026-12-05
 

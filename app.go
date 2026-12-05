@@ -228,11 +228,18 @@ func (a *App) UninstallPackage(serial, packageName string) ActionResult {
 		}
 	}
 
-	_, err := a.run("-s", serial, "shell", "pm", "uninstall", "-k", "--user", "0", packageName)
+	err := a.pmAction(serial, "pm", "uninstall", "-k", "--user", "0", packageName)
+	if isNotInstalled(err) {
+		return ActionResult{
+			Success: true,
+			Message: "Already uninstalled for this user",
+			Package: packageName,
+		}
+	}
 	if err != nil {
 		return ActionResult{
 			Success: false,
-			Message: fmt.Sprintf("Uninstall failed: %v", err),
+			Message: pmFailureMessage("Uninstall", err),
 			Package: packageName,
 		}
 	}
@@ -254,11 +261,11 @@ func (a *App) DisablePackage(serial, packageName string) ActionResult {
 		}
 	}
 
-	_, err := a.run("-s", serial, "shell", "pm", "disable-user", "--user", "0", packageName)
+	err := a.pmAction(serial, "pm", "disable-user", "--user", "0", packageName)
 	if err != nil {
 		return ActionResult{
 			Success: false,
-			Message: disableFailedMessage(err),
+			Message: pmFailureMessage("Disable", err),
 			Package: packageName,
 		}
 	}
@@ -280,11 +287,11 @@ func (a *App) EnablePackage(serial, packageName string) ActionResult {
 		}
 	}
 
-	_, err := a.run("-s", serial, "shell", "pm", "enable", packageName)
+	err := a.pmAction(serial, "pm", "enable", packageName)
 	if err != nil {
 		return ActionResult{
 			Success: false,
-			Message: fmt.Sprintf("Enable failed: %v", err),
+			Message: pmFailureMessage("Enable", err),
 			Package: packageName,
 		}
 	}
@@ -306,11 +313,11 @@ func (a *App) ReinstallPackage(serial, packageName string) ActionResult {
 		}
 	}
 
-	_, err := a.run("-s", serial, "shell", "cmd", "package", "install-existing", packageName)
+	err := a.pmAction(serial, "cmd", "package", "install-existing", packageName)
 	if err != nil {
 		return ActionResult{
 			Success: false,
-			Message: fmt.Sprintf("Reinstall failed: %v", err),
+			Message: pmFailureMessage("Reinstall", err),
 			Package: packageName,
 		}
 	}
@@ -323,14 +330,6 @@ func (a *App) ReinstallPackage(serial, packageName string) ActionResult {
 }
 
 // Helper functions
-
-// disableFailedMessage explains the common HyperOS refusal to freeze system apps
-func disableFailedMessage(err error) string {
-	if strings.Contains(err.Error(), "SecurityException") {
-		return fmt.Sprintf("Disable failed: this OS blocks disabling system apps, use Uninstall instead (%v)", err)
-	}
-	return fmt.Sprintf("Disable failed: %v", err)
-}
 
 // parsePackageList parses pm list output into a set of package names
 func parsePackageList(out string) map[string]bool {
