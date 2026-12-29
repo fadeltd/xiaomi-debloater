@@ -23,6 +23,9 @@ func classifyPackage(name string) BloatwareInfo {
 
 	// Classify by prefix for unknown packages
 	switch {
+	case name == "com.google.android.devicelockcontroller":
+		// Removing or disabling this crashes system_server at boot on HyperOS 3 (#12)
+		return BloatwareInfo{Description: "Device Lock Controller service. Removing or disabling it can crash system_server at boot and leave the phone stuck on the boot screen.", Category: "system", Risk: "danger"}
 	case strings.HasPrefix(name, "com.miui."):
 		return BloatwareInfo{Description: name, Category: "oem", Risk: "caution"}
 	case strings.HasPrefix(name, "com.xiaomi."):

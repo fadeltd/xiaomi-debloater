@@ -9,7 +9,10 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
-Nothing yet.
+### Fixed
+- Device Lock Controller (`com.google.android.devicelockcontroller`) is now
+  classified as danger instead of safe. Removing or disabling it can bootloop
+  HyperOS 3 devices.
 
 ## [1.1.4] — 2026-12-05
 
